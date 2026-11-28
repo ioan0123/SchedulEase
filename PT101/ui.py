@@ -109,78 +109,102 @@ def clear_all():
 
 # GANTT CHART DRAWING
 def draw_gantt(gantt):
+    """Draw the Gantt chart in wrapped rows so every process is visible."""
     gantt_canvas.delete("all")
 
     if not gantt:
+        gantt_canvas.configure(scrollregion=(0, 0, 0, 0))
         return
 
-    total_time = max(
-        item[2] for item in gantt
-    )
+    gantt_canvas.update_idletasks()
 
-    if total_time == 0:
-        return
+    canvas_width = gantt_canvas.winfo_width()
+    if canvas_width <= 1:
+        canvas_width = 450
 
-    x = 20
+    left_margin = 25
+    right_margin = 25
+    usable_width = max(150, canvas_width - left_margin - right_margin)
+
+    # Limit the number of blocks per row to keep process names and
+    # timeline labels readable. Remaining blocks continue below.
+    blocks_per_row = max(1, int(usable_width // 85))
+    row_height = 115
+    block_top = 25
+    block_bottom = 70
+    label_y = 88
 
     colors = [
-        "#14213D",
-        "#D4AF37",
-        "#24456F",
-        "#B8962E",
-        "#355C7D",
-        "#C5A52E"
+        "#14213D", "#D4AF37", "#24456F",
+        "#B8962E", "#355C7D", "#C5A52E"
     ]
 
-    for i, (pid, start, end) in enumerate(gantt):
-        width = max(
-            40,
-            ((end - start) / total_time) * 430
-        )
+    # Split the Gantt intervals into consecutive rows.
+    rows = [
+        gantt[i:i + blocks_per_row]
+        for i in range(0, len(gantt), blocks_per_row)
+    ]
 
-        color = colors[
-            i % len(colors)
-        ]
+    for row_index, row in enumerate(rows):
+        y_offset = row_index * row_height
+        row_start = row[0][1]
+        row_end = row[-1][2]
+        row_duration = row_end - row_start
 
-        # Process block
-        gantt_canvas.create_rectangle(
-            x,
-            35,
-            x + width,
-            85,
-            fill=color,
-            outline=NAVY,
-            width=2
-        )
+        if row_duration <= 0:
+            continue
 
-        # Process ID
-        gantt_canvas.create_text(
-            x + width / 2,
-            60,
-            text=pid,
-            fill=WHITE,
-            font=("Arial", 10, "bold")
-        )
+        scale = usable_width / row_duration
 
-        # Start time
-        gantt_canvas.create_text(
-            x,
-            105,
-            text=str(start),
-            fill=NAVY,
-            font=("Arial", 9, "bold")
-        )
+        # Draw the process blocks for this row.
+        for i, (pid, start, end) in enumerate(row):
+            x1 = left_margin + ((start - row_start) * scale)
+            x2 = left_margin + ((end - row_start) * scale)
 
-        x += width
+            gantt_canvas.create_rectangle(
+                x1, y_offset + block_top,
+                x2, y_offset + block_bottom,
+                fill=colors[(row_index * blocks_per_row + i) % len(colors)],
+                outline=NAVY,
+                width=2
+            )
 
-        # End time
-        gantt_canvas.create_text(
-            x,
-            105,
-            text=str(end),
-            fill=NAVY,
-            font=("Arial", 9, "bold")
-        )
+            gantt_canvas.create_text(
+                (x1 + x2) / 2,
+                y_offset + (block_top + block_bottom) / 2,
+                text=pid,
+                fill=WHITE,
+                font=("Arial", 9, "bold")
+            )
+
+        # Show the start and end time of every block in this row.
+        row_times = [row[0][1]] + [item[2] for item in row]
+
+        for time_index, time in enumerate(row_times):
+            x = left_margin + ((time - row_start) * scale)
+
+            if time_index == 0:
+                anchor = "w"
+            elif time_index == len(row_times) - 1:
+                anchor = "e"
+            else:
+                anchor = "center"
+
+            gantt_canvas.create_text(
+                x,
+                y_offset + label_y,
+                text=str(time),
+                fill=NAVY,
+                font=("Arial", 9, "bold"),
+                anchor=anchor
+            )
+
+    total_height = max(row_height, len(rows) * row_height)
+    gantt_canvas.configure(
+        scrollregion=(0, 0, canvas_width, total_height)
+    )
+    gantt_canvas.yview_moveto(0)
+
 
 # RUN SIMULATION
 def run_simulation():
@@ -813,10 +837,24 @@ gantt_canvas = tk.Canvas(
     height=150,
     highlightthickness=0
 )
+gantt_scrollbar = ttk.Scrollbar(
+    gantt_frame,
+    orient="vertical",
+    command=gantt_canvas.yview
+)
+gantt_canvas.configure(yscrollcommand=gantt_scrollbar.set)
+
 gantt_canvas.pack(
+    side="left",
     fill="both",
     expand=True,
-    padx=5,
+    padx=(5, 0),
+    pady=5
+)
+
+gantt_scrollbar.pack(
+    side="right",
+    fill="y",
     pady=5
 )
 
