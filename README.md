@@ -40,7 +40,8 @@ This simulator implements the following algorithms:
 
 ## Project Structure
 
-SchedulEase/
+```text
+ScheduleEase/
 │
 ├── PT101/
 │   ├── main.py
@@ -58,6 +59,7 @@ SchedulEase/
 │   └── PT_Final_Project.pdf
 │
 └── README.md
+```
 
 ## Requirements
 
