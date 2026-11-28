@@ -1,4 +1,4 @@
-"""Automated tests for ScheduleEase CPU scheduling algorithms.
+"""Automated tests for SchedulEase CPU scheduling algorithms.
 
 Run from the repository root:
     python -m unittest discover -s tests -v
