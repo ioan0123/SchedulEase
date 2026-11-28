@@ -4,15 +4,23 @@ This folder contains the official documentation for the ScheduleEase CPU Schedul
 
 ## Available Documentation
 
-- **User Guide** – Instructions for installing, running, and using the simulator.
-- **Project Proposal** – Overview, objectives, scope, and description of the project.
-- **Testing Documentation** – Test cases and verification of the scheduling algorithms.
+### User Guide and Sample Outputs
+
+The complete PDF includes:
+- Instructions for using the ScheduleEase simulator.
+- Descriptions of the four CPU scheduling algorithms.
+- Step-by-step operating instructions.
+- Sample Gantt Charts and Scheduling Results.
+- Algorithm comparison outputs.
+
+**[View or Download PT_Final_Project.pdf](PT_Final_Project.pdf)**
 
 ## Project Information
 
-**Project Name:** ScheduleEase  
-**Course:** PT 101 – Platform Technologies  
-**Project:** CPU Scheduling Simulator  
-**Group:** Group 5
+- **Project Name:** ScheduleEase
+- **Course:** PT 101 – Platform Technologies
+- **Project:** CPU Scheduling Simulator
+- **Group:** Group 5
 
-The completed User Guide and other supporting documents will be uploaded to this folder.
+**Institution:** Batangas State University – The National Engineering University  
+**Campus:** Alangilan Campus
