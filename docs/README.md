@@ -1,6 +1,6 @@
-# ScheduleEase – Project Documentation
+# SchedulEase – Project Documentation
 
-This folder contains the official documentation for the ScheduleEase CPU Scheduling Simulator.
+This folder contains the official documentation for the SchedulEase CPU Scheduling Simulator.
 
 ## Available Documentation
 
@@ -17,7 +17,7 @@ The complete PDF includes:
 
 ## Project Information
 
-- **Project Name:** ScheduleEase
+- **Project Name:** SchedulEase
 - **Course:** PT 101 – Platform Technologies
 - **Project:** CPU Scheduling Simulator
 - **Group:** Group 5
