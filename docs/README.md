@@ -20,7 +20,7 @@ The complete PDF includes:
 - **Project Name:** SchedulEase
 - **Course:** PT 101 – Platform Technologies
 - **Project:** CPU Scheduling Simulator
-- **Group:** Group 5
+- **Group:** Group 5: Schedulizers
 
 **Institution:** Batangas State University – The National Engineering University  
 **Campus:** Alangilan Campus
