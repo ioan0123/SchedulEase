@@ -122,10 +122,10 @@ The project documentation and testing materials are available in the following f
 **Group 5: Schedulizers**  
 PT 101 – Platform Technologies
 
-Dubla, Althea Necole O.
-Malabanan, Erlane Foreign H.
-Cabral, Darlo S.
-Medrano, Angelica Mae E.
+- Dubla, Althea Necole O.
+- Malabanan, Erlane Foreign H.
+- Cabral, Darlo S.
+- Medrano, Angelica Mae E.
 
 **Institution:** Batangas State University – The National Engineering University  
 **Campus:** Alangilan Campus
