@@ -5,7 +5,7 @@ A Python-based CPU Scheduling Simulator that demonstrates how an operating syste
 
 ## Project Overview
 
-ScheduleEase is a desktop application developed using Python and Tkinter for the PT 101 – Platform Technologies Final Project.
+SchedulEase is a desktop application developed using Python and Tkinter for the PT 101 – Platform Technologies Final Project.
 
 It allows users to input process information, simulate CPU scheduling algorithms, visualize process execution through a Gantt Chart, calculate scheduling performance metrics, and compare the results of different algorithms.
 
@@ -13,7 +13,7 @@ It allows users to input process information, simulate CPU scheduling algorithms
 
 This simulator implements the following algorithms:
 
-1. **First-Come, First-Served (FCFS)** – Executes processes according to their arrival order.
+1. **First-Come, First-Served (FCFS)** – Non-preemptive that executes processes according to their arrival order.
 2. **Shortest Job First (SJF)** – Non-preemptive scheduling that selects the arrived process with the shortest burst time.
 3. **Shortest Remaining Time First (SRTF)** – Preemptive scheduling that selects the process with the shortest remaining execution time.
 4. **Priority Scheduling** – Non-preemptive scheduling that selects the arrived process with the highest priority. A smaller priority number represents a higher priority.
@@ -40,15 +40,24 @@ This simulator implements the following algorithms:
 
 ## Project Structure
 
-```text
-ScheduleEase/
+SchedulEase/
 │
 ├── PT101/
 │   ├── main.py
 │   └── ui.py
 │
+├── tests/
+│   ├── README.md
+│   └── test_algorithms.py
+│
+├── results/
+│   └── README.md
+│
+├── docs/
+│   ├── README.md
+│   └── PT_Final_Project.pdf
+│
 └── README.md
-```
 
 ## Requirements
 
@@ -102,17 +111,21 @@ py ui.py
 
 ## Project Documentation
 
-Additional project documentation and testing materials will be included in the repository as they are prepared.
+The project documentation and testing materials are available in the following folders:
+
+- **docs/** – Contains the final project PDF, including the project documentation, user guide, and sample outputs.
+- **tests/** – Contains the algorithm testing files and instructions.
+- **results/** – Contains information about the sample simulation results.
 
 ## Developers
 
-**Group 5**  
+**Group 5: Schedulizers**  
 PT 101 – Platform Technologies
 
-- [Member 1]
-- [Member 2]
-- [Member 3]
-- [Member 4]
+Dubla, Althea Necole O.
+Malabanan, Erlane Foreign H.
+Cabral, Darlo S.
+Medrano, Angelica Mae E.
 
 **Institution:** Batangas State University – The National Engineering University  
 **Campus:** Alangilan Campus
